@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { supabase } from '../supabase'
+import { storageImageUrl } from '../utils/media'
 
 const router = useRouter()
 const CONTENT_TABLE = 'site_content'
@@ -14,17 +15,17 @@ const defaultStats = {
 }
 
 const defaultNewsItems = [
-  { title: 'Inkubatsiya markazi tadbiri', image: '/uploads/yangiliklar/rasm/2022/Dec/06/CanK25-LcRc-.jpg' },
-  { title: 'Taqdimot va seminar', image: '/uploads/slayder/rasm/2022/Dec/06/Z9uE04aZeZmx.png' },
-  { title: 'Laboratoriya muhiti', image: '/uploads/slayder/rasm/2022/Dec/06/b9nHg-C-89iB.png' },
-  { title: 'Yangi coworking maydoni', image: '/uploads/slayder/rasm/2022/Dec/06/bCntiTWHoqaQ.png' },
-  { title: 'Loyihalar muhokamasi', image: '/uploads/slayder/rasm/2022/Dec/06/A3tt2tL9Dd02.png' },
+  { title: 'Inkubatsiya markazi tadbiri', image: storageImageUrl('news/incubation-event.jpg') },
+  { title: 'Taqdimot va seminar', image: storageImageUrl('news/presentation-seminar.png') },
+  { title: 'Laboratoriya muhiti', image: storageImageUrl('news/laboratory.png') },
+  { title: 'Yangi coworking maydoni', image: storageImageUrl('news/coworking.png') },
+  { title: 'Loyihalar muhokamasi', image: storageImageUrl('news/project-discussion.png') },
 ]
 
 const defaultTeamItems = [
-  { name: 'Allanyazov R.B.', role: 'Yetakchi mutaxassis', description: 'Yetakchi mutaxassis, patent va mualliflik guvohnomalarini olishga texnik yordam ko‘rsatish bo‘yicha maʼsul xodim', image: '/uploads/bizningjamoa/rasm/2022/Dec/06/Kc_h7OMzJhMj.jpg' },
-  { name: 'Eshonkulova F.M.', role: 'Loyihalar menedjer', description: 'loyihalar menedjeri, ilmiy loyihalar ishtirokchilari bilan ishlash bo‘yicha maʼsul xodim', image: '/uploads/bizningjamoa/rasm/2022/Dec/06/HFrJoqbozRca.jpg' },
-  { name: 'Xayrullayev A.F.', role: 'Yetakchi mutaxassis', description: "Yetakchi mutaxassis, elektron xujjat aylanish tizimi bilan ishlash bo'yicha ma'sul xodim", image: '/uploads/bizningjamoa/rasm/2022/Dec/06/E3Eda8lkFYRq.png' },
+  { name: 'Allanyazov R.B.', role: 'Yetakchi mutaxassis', description: 'Yetakchi mutaxassis, patent va mualliflik guvohnomalarini olishga texnik yordam ko‘rsatish bo‘yicha maʼsul xodim', image: storageImageUrl('team/allanyazov.jpg') },
+  { name: 'Eshonkulova F.M.', role: 'Loyihalar menedjer', description: 'loyihalar menedjeri, ilmiy loyihalar ishtirokchilari bilan ishlash bo‘yicha maʼsul xodim', image: storageImageUrl('team/eshonkulova.jpg') },
+  { name: 'Xayrullayev A.F.', role: 'Yetakchi mutaxassis', description: "Yetakchi mutaxassis, elektron xujjat aylanish tizimi bilan ishlash bo'yicha ma'sul xodim", image: storageImageUrl('team/xayrullayev.png') },
 ]
 
 const stats = ref({ ...defaultStats })
@@ -482,8 +483,8 @@ const handleCommercializationGalleryUpload = (event, itemIndex, imageIndex) => {
   reader.readAsDataURL(file)
 }
 
-const logout = () => {
-  localStorage.removeItem('admin_auth')
+const logout = async () => {
+  await supabase.auth.signOut()
   router.push('/admin/login')
 }
 </script>
@@ -551,7 +552,7 @@ const logout = () => {
               <div>
                 <label class="block text-xs font-semibold text-[#53627f] mb-2">Kompyuterdan rasm tanlash yoki URL Link kiriting</label>
                 <div class="flex flex-col sm:flex-row gap-3">
-                  <input v-model="item.image" type="text" placeholder="https://... yoki /uploads/..." class="flex-1 w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:outline-none focus:border-[#5e73ff] focus:ring-1 focus:ring-[#5e73ff]/20 text-sm" />
+                  <input v-model="item.image" type="text" placeholder="https://.../storage/v1/object/public/site-media/..." class="flex-1 w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:outline-none focus:border-[#5e73ff] focus:ring-1 focus:ring-[#5e73ff]/20 text-sm" />
                   <label class="px-5 py-2.5 bg-[#f8f9fc] hover:bg-[#e6efff] text-[#2c4deb] border border-[#5e73ff]/20 rounded-lg cursor-pointer text-sm font-bold whitespace-nowrap flex items-center justify-center transition-colors">
                      Jilddan Tanlash
                      <input type="file" @change="handleFileUpload($event, index)" accept="image/*" class="hidden" />
@@ -797,7 +798,7 @@ const logout = () => {
               <div>
                 <label class="block text-xs font-semibold text-[#53627f] mb-2">Rasm tanlash yoki URL Link kiriting</label>
                 <div class="flex flex-col sm:flex-row gap-3">
-                  <input v-model="item.image" type="text" placeholder="https://... yoki /uploads/..." class="flex-1 w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:outline-none focus:border-[#5e73ff] focus:ring-1 focus:ring-[#5e73ff]/20 text-sm" />
+                  <input v-model="item.image" type="text" placeholder="https://.../storage/v1/object/public/site-media/..." class="flex-1 w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:outline-none focus:border-[#5e73ff] focus:ring-1 focus:ring-[#5e73ff]/20 text-sm" />
                   <label class="px-5 py-2.5 bg-[#f8f9fc] hover:bg-[#e6efff] text-[#2c4deb] border border-[#5e73ff]/20 rounded-lg cursor-pointer text-sm font-bold whitespace-nowrap flex items-center justify-center transition-colors">
                     Jilddan Tanlash
                     <input type="file" @change="handleTeamFileUpload($event, index)" accept="image/*" class="hidden" />
@@ -868,7 +869,7 @@ const logout = () => {
               <div>
                 <label class="block text-xs font-semibold text-[#53627f] mb-2">Muqova rasmi (URL yoki yuklash)</label>
                 <div class="flex flex-col sm:flex-row gap-3">
-                  <input v-model="journal.image" type="text" placeholder="https://... yoki /uploads/..." class="flex-1 w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20 text-sm" />
+                  <input v-model="journal.image" type="text" placeholder="https://.../storage/v1/object/public/site-media/..." class="flex-1 w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20 text-sm" />
                   <label class="px-5 py-2.5 bg-[#f8f9fc] hover:bg-[#e6efff] text-[#2c4deb] border border-[#5e73ff]/20 rounded-lg cursor-pointer text-sm font-bold whitespace-nowrap flex items-center justify-center transition-colors">
                     Jilddan Tanlash
                     <input type="file" @change="handleJournalFileUpload($event, index)" accept="image/*" class="hidden" />
@@ -933,7 +934,7 @@ const logout = () => {
               <div>
                 <label class="block text-xs font-semibold text-[#53627f] mb-2">Asosiy rasm</label>
                 <div class="flex flex-col sm:flex-row gap-3">
-                  <input v-model="item.image" type="text" placeholder="https://... yoki /uploads/..." class="flex-1 w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 text-sm" />
+                  <input v-model="item.image" type="text" placeholder="https://.../storage/v1/object/public/site-media/..." class="flex-1 w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 text-sm" />
                   <label class="px-5 py-2.5 bg-[#f8f9fc] hover:bg-[#e6efff] text-[#2c4deb] border border-[#5e73ff]/20 rounded-lg cursor-pointer text-sm font-bold whitespace-nowrap flex items-center justify-center transition-colors">
                     Jilddan Tanlash
                     <input type="file" @change="handleCommercializationCoverUpload($event, cIndex)" accept="image/*" class="hidden" />

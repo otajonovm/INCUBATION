@@ -4,7 +4,8 @@
     "save": "Save",
     "close": "Close",
     "loading": "Loading...",
-    "notFound": "Not found"
+    "notFound": "Not found",
+    "breadcrumb": "Breadcrumb"
   },
   "language": {
     "uz": "O'zbek",
@@ -13,67 +14,81 @@
     "switcherAria": "Select language"
   },
   "nav": {
-    "about": "About Center",
-    "incubation": "TUIT Incubation Center",
-    "research": "Research Projects",
-    "journals": "Journals",
-    "conferences": "Conferences",
-    "commercialization": "Commercialization",
-    "cta": "Register"
+    "home": "Home",
+    "department": "Department",
+    "activity": "Activity",
+    "directions": "Programs",
+    "partners": "Partners",
+    "contact": "Contact",
+    "brand": "TUIT",
+    "brandSubtitle": "Research & Innovation Department",
+    "cta": "Partner with us",
+    "ariaLabel": "Main navigation",
+    "toggleMenu": "Open or close menu",
+    "items": {
+      "about": "About the department",
+      "structure": "Structure",
+      "areas": "Areas of activity",
+      "services": "Services",
+      "labs": "Laboratories",
+      "projects": "Projects",
+      "professors": "Professors",
+      "portfolio": "Portfolio",
+      "conferences": "Conferences",
+      "incubation": "Incubation",
+      "research": "Research",
+      "commercialization": "Commercialization",
+      "journals": "Journals",
+      "partners": "Partners",
+      "search": "Search",
+      "contact": "Contact"
+    }
   },
   "homePage": {
     "hero": {
-      "title": "TUIT INCUBATION CENTER",
-      "description": "The level of society's adoption of technological innovation is a key factor in its development",
-      "videoText": "Projects focused on commercialization.",
-      "videoSubtext": "Startups and scientific innovations.",
-      "cta": "Register your project",
-      "modalTitle": "Fill in your information",
-      "fullName": "Full name *",
-      "projectName": "Project name *",
-      "phone": "Phone number *",
-      "email": "Email *",
-      "uploadTitle": "Upload your startup presentation *",
-      "chooseFile": "Choose file",
-      "fileNotSelected": "No file selected"
+      "badge": "TUIT named after Muhammad al-Khwarizmi",
+      "title": "Department of Research, Innovation and Academic Staff Training",
+      "description": "Find laboratories, professors, projects and partnership opportunities in one place. Let's bring research results into practice together.",
+      "primaryCta": "About the department",
+      "secondaryCta": "Partnership request"
     },
     "stats": {
-      "title": "Hire top web and mobile developers for your project",
+      "title": "The department in numbers",
       "description": [
-        "Startups help solve the world's toughest problems and deliver digital products for global brands.",
-        "Expertise helps startups overcome difficult challenges and build impactful digital products."
+        "The department coordinates fundamental, applied and innovation research across the university and supports its laboratories and young scientists.",
+        "Our key goals are deploying research results with industry partners, incubating startups and commercializing new technologies."
       ],
       "cta": "Learn more",
       "cardLabels": {
         "startups": "Startup projects",
-        "itProjects": "IT projects",
-        "investments": "Attracted investments ($)",
-        "students": "Trained students"
+        "itProjects": "Research projects",
+        "investments": "Funding attracted ($)",
+        "students": "Participating students"
       }
     },
-    "services": {
-      "badge": "Inclusive environment",
-      "sectionTitle": "TUIT INCUBATION CENTER",
-      "sectionDescription": "The center operates 24/7 and provides all conditions for students to build startup projects.",
-      "cards": [
-        {
-          "title": "Design",
-          "text": "If you have an idea or startup but do not know how to implement it, we help you at every step."
-        },
-        {
-          "title": "Robotics",
-          "text": "We support your business with software solutions and ideas to accelerate project growth."
-        },
-        {
-          "title": "Coworking",
-          "text": "With us, you gain programming skills and can become a highly qualified developer."
-        }
-      ],
-      "techTitle": "Technologies we use"
+    "areas": {
+      "badge": "Activity",
+      "title": "Areas of activity",
+      "description": "We cover the full cycle — from planning research to commercializing its results.",
+      "viewAll": "All areas"
+    },
+    "highlights": {
+      "projectsBadge": "Projects",
+      "projectsTitle": "Latest projects",
+      "viewAllProjects": "All projects",
+      "labsBadge": "Infrastructure",
+      "labsTitle": "Laboratories",
+      "viewAllLabs": "All laboratories",
+      "openForPartnership": "Open for partnership",
+      "conferencesBadge": "Events",
+      "conferencesTitle": "Upcoming conferences",
+      "viewAllConferences": "View all",
+      "register": "Register",
+      "noConferences": "No conferences are scheduled yet."
     },
     "news": {
       "title": "News and announcements",
-      "viewAll": "View all projects"
+      "viewAll": "All projects"
     },
     "tasks": {
       "title": "Main tasks",
@@ -85,50 +100,73 @@
         "Organize master classes, trainings, meetings and webinars with IT Park residents."
       ]
     },
-    "team": {
-      "title": "Our team"
+    "cta": {
+      "badge": "Partnership",
+      "title": "Looking for a research solution or partner?",
+      "description": "We connect companies, government agencies and startups with our laboratories, professors and project teams.",
+      "primary": "Send a request",
+      "secondary": "Our partners"
     },
     "footer": {
-      "newsletterTitle": "Ready to move forward and get the latest updates.",
-      "newsletterPlaceholder": "Enter your email",
-      "socialTitle": "Follow us",
-      "usefulLinksTitle": "Useful links",
-      "usefulLinks": [
-        "About Center",
-        "TUIT Incubation Center",
-        "Research Projects",
-        "Journals",
-        "Conferences",
-        "Commercialization"
-      ],
+      "description": "Department of Research, Innovation and Academic Staff Training at Tashkent University of Information Technologies named after Muhammad al-Khwarizmi.",
+      "cta": "Partnership request",
+      "quickLinksTitle": "Department",
+      "directionsTitle": "Programs",
       "contactTitle": "Contact us",
-      "contacts": [
-        "TUIT INCUBATION CENTER",
-        "Address: 108 Amir Temur Avenue, Tashkent 100084",
-        "Working hours: Monday - Friday (09:00 - 18:00)",
-        "Phone: +998 71 238 64 15",
-        "E-mail: info@tuit.uz",
-        "Sunday is a day off"
-      ],
-      "copyright": "© 2022 TUIT INCUBATION CENTER"
+      "socialTitle": "Follow us",
+      "copyright": "© {year} TUIT Research & Innovation Department"
     }
   },
-  "aboutPage": {
-    "title": "About Center",
-    "subtitle": "Full information about TUIT Incubation Center",
-    "leadersTitle": "Management and Team",
-    "employeesTitle": "Employee list:",
-    "addressLabel": "Address:",
-    "address": "108 Amir Temur Avenue, Tashkent 100084",
-    "building": "TUIT (E block)",
-    "paragraphs": [
-      "Research and technology transfer center of Muhammad al-Khwarizmi Tashkent University of Information Technologies.",
-      "Organizing and implementing competitions for fundamental, applied, innovative and startup projects while increasing participation of young scientists.",
-      "Preparing organizational documents and controlling financing for projects implemented under state programs.",
-      "Creating favorable conditions for talented youth to develop startups and innovative projects.",
-      "Commercializing the university's scientific work and research outcomes.",
-      "Organizing national scientific and practical conferences."
-    ]
+  "projectStatus": {
+    "ongoing": "Ongoing",
+    "completed": "Completed"
+  },
+  "projectKind": {
+    "research": "Research",
+    "startup": "Startup",
+    "commercialization": "Commercial"
+  },
+  "aboutDepartment": {
+    "title": "About the department",
+    "aboutBadge": "About us",
+    "quickLinksTitle": "Department pages",
+    "mission": "Mission",
+    "vision": "Vision",
+    "leadership": "Leadership",
+    "reception": "Office hours"
+  },
+  "structurePage": {
+    "title": "Structure",
+    "subtitle": "Organizational chart of the department's leadership and units"
+  },
+  "areasPage": {
+    "title": "Areas of activity",
+    "subtitle": "The main research and organizational areas the department works on",
+    "ctaText": "See which services we offer in each area.",
+    "ctaButton": "Our services"
+  },
+  "servicesPage": {
+    "title": "Services",
+    "subtitle": "What we do for researchers, students and partner organizations",
+    "ctaTitle": "Can't find the service you need?",
+    "ctaText": "Describe your task and we'll help you find the right laboratory or expert.",
+    "ctaButton": "Contact us"
+  },
+  "contactPage": {
+    "title": "Contact",
+    "subtitle": "Send us a question, a proposal or a partnership request",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "hours": "Working hours",
+    "mapTitle": "TUIT on the map",
+    "formTitle": "Send a message",
+    "formSubtitle": "Our specialist will get in touch once we receive your request."
+  },
+  "notFoundPage": {
+    "title": "Page not found",
+    "subtitle": "The page you are looking for doesn't exist or has been moved",
+    "backHome": "Back to home"
   },
   "incubationPage": {
     "title": "TUIT Incubation Center",
@@ -169,16 +207,18 @@
     "journalType": "Journal type *",
     "noJournal": "No journals available",
     "articleUpload": "Upload article *",
-    "chooseFile": "Choose file",
-    "fileNotSelected": "No file selected",
     "send": "Submit",
     "contactTitle": "Contact us",
     "contactSubtitle": "We will contact you as soon as we receive your message",
     "contactHours": "We are available 24/7. Call now.",
     "emailLabel": "Email:",
     "addressLabel": "Address:",
-    "requiredError": "Please fill in all required fields.",
-    "success": "Your article submission request has been received."
+    "requiredError": "Please fill in your full name, email, article title and attach a file.",
+    "success": "Your article submission request has been received.",
+    "articleName": "Article title",
+    "abstract": "Abstract",
+    "keywords": "Keywords",
+    "keywordsHint": "Separate with commas"
   },
   "commercializationPage": {
     "title": "Commercialization",
@@ -197,16 +237,195 @@
     "notFoundDesc": "Sorry, this project does not exist or has been removed.",
     "back": "Go back"
   },
-  "teamSection": {
-    "title": "Our Team",
-    "badge": "TUIT INCUBATION"
-  },
   "login": {
     "title": "Admin panel",
-    "subtitle": "Test mode: use admin / admin to sign in",
-    "error": "Error! For test use Login: admin, Password: admin.",
-    "username": "Login",
+    "subtitle": "Sign in to continue",
+    "error": "Invalid email or password.",
+    "username": "Email",
     "password": "Password",
     "submit": "Sign in"
+  },
+  "forms": {
+    "required": "Please fill in the required (*) fields.",
+    "contactRequired": "Please provide a phone number or an email address.",
+    "invalidEmail": "The email address is invalid.",
+    "fileTooLarge": "The file must not exceed 10 MB.",
+    "fileType": "Only these formats are accepted: {types}.",
+    "fileHint": "{types}, up to 10 MB.",
+    "submitError": "We couldn't send your data. Please try again shortly.",
+    "sending": "Sending...",
+    "submit": "Send",
+    "contactHint": "Provide at least a phone number or an email address.",
+    "chooseFile": "Choose file",
+    "noFile": "No file selected",
+    "fields": {
+      "fullName": "Full name",
+      "organization": "Organization",
+      "phone": "Phone",
+      "email": "Email",
+      "message": "Message"
+    }
+  },
+  "partnerRequest": {
+    "title": "Partnership proposal",
+    "subtitle": "Describe your proposal and our specialist will get in touch.",
+    "button": "Propose a partnership",
+    "success": "Thank you! Your partnership proposal has been received.",
+    "targets": {
+      "lab": "Laboratory",
+      "project": "Project",
+      "professor": "Expert",
+      "general": "General"
+    }
+  },
+  "application": {
+    "cta": "Register a project",
+    "title": "Project registration",
+    "subtitle": "Tell us about your startup, research or commercialization project.",
+    "projectTitle": "Project title",
+    "projectKind": "Project type",
+    "projectDescription": "Project description",
+    "presentation": "Pitch deck or document",
+    "success": "Thank you! Your application has been received and we'll be in touch soon."
+  },
+  "catalog": {
+    "all": "All",
+    "allLabs": "All laboratories",
+    "allYears": "All years",
+    "direction": "Research area",
+    "directions": "Research areas",
+    "lab": "Laboratory",
+    "year": "Year",
+    "head": "Head",
+    "noResults": "Nothing matches the selected filters.",
+    "resetFilters": "Reset filters",
+    "notFound": "The requested page was not found or has been removed."
+  },
+  "labsPage": {
+    "title": "Laboratories",
+    "subtitle": "Modern research laboratories, their focus areas and teams.",
+    "openOnly": "Open for partnership only",
+    "ctaTitle": "Want to partner with a laboratory?",
+    "ctaText": "Send a proposal for joint research, contract development or equipment access.",
+    "backToList": "Back to laboratories"
+  },
+  "labDetail": {
+    "equipment": "Equipment",
+    "team": "Team",
+    "noTeam": "No team information yet.",
+    "projects": "Laboratory projects",
+    "noProjects": "No project information yet.",
+    "partnershipLimited": "Limited partnership",
+    "partnershipText": "Send a proposal for a joint project, contract research or equipment access."
+  },
+  "professorsPage": {
+    "title": "Professors and experts",
+    "subtitle": "Department scientists, their research interests and current projects.",
+    "backToList": "Back to experts"
+  },
+  "professorDetail": {
+    "bio": "About",
+    "interests": "Research interests",
+    "projects": "Projects led",
+    "noProjects": "No project information yet.",
+    "contactExpert": "Contact the expert"
+  },
+  "projectsPage": {
+    "title": "Projects",
+    "subtitle": "Ongoing and completed research and innovation projects of the department.",
+    "backToList": "Back to projects",
+    "tabs": {
+      "ongoing": "Ongoing",
+      "completed": "Completed"
+    }
+  },
+  "projectDetail": {
+    "results": "Results",
+    "lead": "Lead professor",
+    "partnershipText": "Send a proposal to invest, run a pilot or adopt the project results."
+  },
+  "portfolioPage": {
+    "title": "Portfolio",
+    "subtitle": "Completed work and success stories for our partners.",
+    "problem": "Problem",
+    "solution": "Solution",
+    "result": "Result"
+  },
+  "conferencesPage": {
+    "title": "Conferences",
+    "subtitle": "Scientific conferences and forums organized or attended by the department.",
+    "upcoming": "Upcoming conferences",
+    "past": "Past conferences",
+    "noPast": "No information about past conferences yet."
+  },
+  "search": {
+    "placeholder": "For example: artificial intelligence, cybersecurity or IoT",
+    "button": "Search",
+    "chipsLabel": "Quick search:",
+    "chips": [
+      "AI",
+      "Cybersecurity",
+      "IoT",
+      "Data Science",
+      "Telecommunications"
+    ]
+  },
+  "searchPage": {
+    "title": "Smart search",
+    "subtitle": "Find matching laboratories, projects and experts of the department by keyword.",
+    "resultsFor": "Results for “{query}”",
+    "idleText": "Enter a keyword or pick one of the quick searches. You can also browse the full catalog:",
+    "errorTitle": "Search failed",
+    "errorText": "We could not reach the server. Please try again shortly.",
+    "retry": "Try again",
+    "fallbackNotice": "The search service is not connected yet, so results come from demo data.",
+    "expandedTerms": "Also searched for synonyms:",
+    "emptyTitle": "Nothing found for “{query}”",
+    "emptyText": "Try another keyword or send a general partnership request.",
+    "similarTags": "Did you mean:",
+    "popularTags": "Popular areas:",
+    "generalRequest": "Send a general request"
+  },
+  "searchResults": {
+    "sections": {
+      "labs": "Laboratories",
+      "ongoing_projects": "Ongoing projects",
+      "completed_projects": "Completed projects",
+      "professors": "Professors / experts"
+    },
+    "sectionEmpty": "No matching results in this section.",
+    "details": "Details",
+    "typeLabel": "Type",
+    "types": {
+      "lab": "Laboratory",
+      "project": "Project",
+      "professor": "Professor"
+    },
+    "openOnly": "Open for partnership only",
+    "jumpTo": "Result sections"
+  },
+  "partnersPage": {
+    "title": "For partners",
+    "subtitle": "How companies and organizations can work with the scientific capacity of the department.",
+    "steps": {
+      "find": {
+        "title": "Search",
+        "text": "Find a laboratory, project or expert that fits your task by keyword."
+      },
+      "choose": {
+        "title": "Choose",
+        "text": "Compare equipment, team, results and partnership status."
+      },
+      "propose": {
+        "title": "Send a proposal",
+        "text": "Send a partnership proposal to a specific laboratory, project or expert in one click."
+      }
+    },
+    "searchTitle": "Find the right partner",
+    "searchText": "For example: AI, cybersecurity, IoT or data science.",
+    "openCatalogTitle": "Open for partnership",
+    "catalogTitle": "All opportunities",
+    "ctaTitle": "Didn't find a match?",
+    "ctaText": "Describe your task and our specialists will put together the right team."
   }
 }

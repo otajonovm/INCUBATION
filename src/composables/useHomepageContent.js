@@ -2,82 +2,110 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { normalizeContent } from '../utils/textNormalize'
 
+const navItem = (t, key, to) => ({ key, label: t(`nav.items.${key}`), to })
+
 export const useHomepageContent = () => {
-  const { t, tm } = useI18n()
+  const { t, tm, locale } = useI18n()
 
   const content = computed(() => {
-    const servicesCards = tm('homePage.services.cards')
     const tasksPoints = tm('homePage.tasks.points')
     const statsDescription = tm('homePage.stats.description')
-    const footerUsefulLinks = tm('homePage.footer.usefulLinks')
-    const footerContacts = tm('homePage.footer.contacts')
+    const normalize = locale.value === 'uz' ? normalizeContent : (value) => value
 
-    return normalizeContent({
-      brand: 'TUIT INCUBATION CENTER',
+    return normalize({
       nav: {
         links: [
-          { label: t('nav.about'), href: '/about' },
-          { label: t('nav.incubation'), href: '/incubation' },
-          { label: t('nav.research'), href: '/research' },
-          { label: t('nav.journals'), href: '/journals' },
-          { label: t('nav.conferences'), href: '#tasks' },
-          { label: t('nav.commercialization'), href: '/commercialization' },
+          { key: 'home', label: t('nav.home'), to: '/' },
+          {
+            key: 'department',
+            label: t('nav.department'),
+            children: [
+              navItem(t, 'about', '/about'),
+              navItem(t, 'structure', '/structure'),
+              navItem(t, 'areas', '/areas'),
+              navItem(t, 'services', '/services'),
+            ],
+          },
+          {
+            key: 'activity',
+            label: t('nav.activity'),
+            children: [
+              navItem(t, 'labs', '/labs'),
+              navItem(t, 'projects', '/projects'),
+              navItem(t, 'professors', '/professors'),
+              navItem(t, 'portfolio', '/portfolio'),
+              navItem(t, 'conferences', '/conferences'),
+            ],
+          },
+          {
+            key: 'directions',
+            label: t('nav.directions'),
+            children: [
+              navItem(t, 'incubation', '/incubation'),
+              navItem(t, 'research', '/research'),
+              navItem(t, 'commercialization', '/commercialization'),
+              navItem(t, 'journals', '/journals'),
+            ],
+          },
+          {
+            key: 'partners',
+            label: t('nav.partners'),
+            children: [
+              navItem(t, 'partners', '/partners'),
+              navItem(t, 'search', '/search'),
+            ],
+          },
+          { key: 'contact', label: t('nav.contact'), to: '/contact' },
         ],
+        brand: t('nav.brand'),
+        brandSubtitle: t('nav.brandSubtitle'),
         cta: t('nav.cta'),
+        ctaTo: '/contact',
       },
       hero: {
+        badge: t('homePage.hero.badge'),
         title: t('homePage.hero.title'),
         description: t('homePage.hero.description'),
-        videoText: t('homePage.hero.videoText'),
-        videoSubtext: t('homePage.hero.videoSubtext'),
-        cta: t('homePage.hero.cta'),
+        primaryCta: t('homePage.hero.primaryCta'),
+        secondaryCta: t('homePage.hero.secondaryCta'),
       },
       stats: {
         title: t('homePage.stats.title'),
         description: Array.isArray(statsDescription) ? statsDescription : [],
         cta: t('homePage.stats.cta'),
-        cards: [
-          { value: '8 +', label: t('homePage.stats.cardLabels.startups') },
-          { value: '80 +', label: t('homePage.stats.cardLabels.itProjects') },
-          { value: '500 +', label: t('homePage.stats.cardLabels.students') },
-          { value: '50 +', label: t('homePage.stats.cardLabels.investments') },
-        ],
-      },
-      services: {
-        sectionTitle: t('homePage.services.sectionTitle'),
-        sectionDescription: t('homePage.services.sectionDescription'),
-        cards: Array.isArray(servicesCards) ? servicesCards : [],
-        logos: ['swift', 'w', 'aws', 'figma', 'firebase', 'flutter', 'Google-cloud', 'Java'],
-        badge: t('homePage.services.badge'),
-        techTitle: t('homePage.services.techTitle'),
       },
       news: {
         title: t('homePage.news.title'),
         viewAll: t('homePage.news.viewAll'),
-        items: [
-          { title: 'News 1', imageClass: 'gallery-photo-a' },
-          { title: 'News 2', imageClass: 'gallery-photo-b' },
-          { title: 'News 3', imageClass: 'gallery-photo-c' },
-          { title: 'News 4', imageClass: 'gallery-photo-d' },
-        ],
+        items: [],
       },
       tasks: {
         title: t('homePage.tasks.title'),
         points: Array.isArray(tasksPoints) ? tasksPoints : [],
       },
-      team: {
-        title: t('homePage.team.title'),
-        members: [],
-      },
       footer: {
-        newsletterTitle: t('homePage.footer.newsletterTitle'),
-        newsletterPlaceholder: t('homePage.footer.newsletterPlaceholder'),
-        socialTitle: t('homePage.footer.socialTitle'),
-        usefulLinksTitle: t('homePage.footer.usefulLinksTitle'),
-        usefulLinks: Array.isArray(footerUsefulLinks) ? footerUsefulLinks : [],
+        description: t('homePage.footer.description'),
+        cta: t('homePage.footer.cta'),
+        quickLinksTitle: t('homePage.footer.quickLinksTitle'),
+        quickLinks: [
+          navItem(t, 'about', '/about'),
+          navItem(t, 'structure', '/structure'),
+          navItem(t, 'labs', '/labs'),
+          navItem(t, 'projects', '/projects'),
+          navItem(t, 'conferences', '/conferences'),
+          navItem(t, 'partners', '/partners'),
+        ],
+        directionsTitle: t('homePage.footer.directionsTitle'),
+        directionLinks: [
+          navItem(t, 'incubation', '/incubation'),
+          navItem(t, 'research', '/research'),
+          navItem(t, 'commercialization', '/commercialization'),
+          navItem(t, 'journals', '/journals'),
+          navItem(t, 'services', '/services'),
+        ],
         contactTitle: t('homePage.footer.contactTitle'),
-        contacts: Array.isArray(footerContacts) ? footerContacts : [],
-        copyright: t('homePage.footer.copyright'),
+        socialTitle: t('homePage.footer.socialTitle'),
+        copyright: t('homePage.footer.copyright', { year: new Date().getFullYear() }),
       },
     })
   })

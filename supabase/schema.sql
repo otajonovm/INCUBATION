@@ -13,14 +13,23 @@ for select
 using (true);
 
 drop policy if exists "Allow public write site_content" on public.site_content;
-create policy "Allow public write site_content"
+drop policy if exists "Allow public update site_content" on public.site_content;
+
+drop policy if exists "Allow authenticated insert site_content" on public.site_content;
+create policy "Allow authenticated insert site_content"
 on public.site_content
 for insert
-with check (true);
+with check (auth.role() = 'authenticated');
 
-drop policy if exists "Allow public update site_content" on public.site_content;
-create policy "Allow public update site_content"
+drop policy if exists "Allow authenticated update site_content" on public.site_content;
+create policy "Allow authenticated update site_content"
 on public.site_content
 for update
-using (true)
-with check (true);
+using (auth.role() = 'authenticated')
+with check (auth.role() = 'authenticated');
+
+drop policy if exists "Allow authenticated delete site_content" on public.site_content;
+create policy "Allow authenticated delete site_content"
+on public.site_content
+for delete
+using (auth.role() = 'authenticated');

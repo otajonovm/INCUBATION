@@ -4,7 +4,8 @@
     "save": "Saqlash",
     "close": "Yopish",
     "loading": "Yuklanmoqda...",
-    "notFound": "Topilmadi"
+    "notFound": "Topilmadi",
+    "breadcrumb": "Sahifa yoʻli"
   },
   "language": {
     "uz": "O'zbek",
@@ -13,67 +14,81 @@
     "switcherAria": "Tilni tanlash"
   },
   "nav": {
-    "about": "Markaz haqida",
-    "incubation": "TUIT Incubation Center",
-    "research": "Ilmiy Tadqiqot Loyihalari",
-    "journals": "Jurnallar",
-    "conferences": "Konferensiyalar",
-    "commercialization": "Tijoratlashtirish",
-    "cta": "Roʻyxatdan oʻtish"
+    "home": "Bosh sahifa",
+    "department": "Boʻlim",
+    "activity": "Faoliyat",
+    "directions": "Yoʻnalishlar",
+    "partners": "Hamkorlar",
+    "contact": "Aloqa",
+    "brand": "TATU",
+    "brandSubtitle": "Ilmiy-tadqiqotlar va innovatsiyalar boʻlimi",
+    "cta": "Hamkorlik",
+    "ariaLabel": "Asosiy navigatsiya",
+    "toggleMenu": "Menyuni ochish yoki yopish",
+    "items": {
+      "about": "Boʻlim haqida",
+      "structure": "Struktura",
+      "areas": "Faoliyat yoʻnalishlari",
+      "services": "Xizmatlar",
+      "labs": "Laboratoriyalar",
+      "projects": "Loyihalar",
+      "professors": "Professorlar",
+      "portfolio": "Portfolio",
+      "conferences": "Konferensiyalar",
+      "incubation": "Inkubatsiya",
+      "research": "Ilmiy tadqiqot",
+      "commercialization": "Tijoratlashtirish",
+      "journals": "Jurnallar",
+      "partners": "Hamkorlar",
+      "search": "Qidiruv",
+      "contact": "Aloqa"
+    }
   },
   "homePage": {
     "hero": {
-      "title": "TUIT INCUBATION CENTER",
-      "description": "Jamiyatning texnologik innovatsiyani qabul qilish darajasi uning taraqqiyotida hal qiluvchi omildir",
-      "videoText": "Tijoratlashtirishga moʻljallangan loyihalar.",
-      "videoSubtext": "Startap, ilmiy innovatsion ishlanmalar.",
-      "cta": "Loyihangizni roʻyxatdan oʻtkazing",
-      "modalTitle": "Ma'lumotlarni to'ldiring",
-      "fullName": "F.I.Sh *",
-      "projectName": "Loyiha nomi *",
-      "phone": "Telefon raqam *",
-      "email": "Email *",
-      "uploadTitle": "Startap loyihangizning taqdimotini yuklang *",
-      "chooseFile": "Fayl tanlang",
-      "fileNotSelected": "Fayl tanlanmagan"
+      "badge": "Muhammad al-Xorazmiy nomidagi TATU",
+      "title": "Ilmiy-tadqiqotlar, innovatsiyalar va ilmiy-pedagogik kadrlar tayyorlash boʻlimi",
+      "description": "Laboratoriyalar, professorlar, loyihalar va hamkorlik imkoniyatlarini bir joyda toping. Ilm-fan natijalarini amaliyotga birga olib chiqamiz.",
+      "primaryCta": "Boʻlim haqida",
+      "secondaryCta": "Hamkorlik soʻrovi"
     },
     "stats": {
-      "title": "Loyihangiz uchun eng yaxshi veb va mobil ilovalarni ishlab chiquvchilarni yollang",
+      "title": "Boʻlim raqamlarda",
       "description": [
-        "Startap dunyodagi eng qiyin muammolarni hal qilishga yordam beradi. Startap va bogʻlangan platformalarda jahon brendlari uchun raqamli mahsulotlarni taqdim etadi.",
-        "Ekspertiza Startapga dunyodagi eng qiyin muammolarni yengishda yordam beradi. Startap internetda jahon brendlari uchun raqamli mahsulotlarni taqdim etadi."
+        "Boʻlim universitetdagi fundamental, amaliy va innovatsion tadqiqotlarni muvofiqlashtiradi, laboratoriyalar va yosh olimlarni qoʻllab-quvvatlaydi.",
+        "Ilmiy natijalarni sanoat hamkorlari bilan joriy etish, startaplarni inkubatsiya qilish va ishlanmalarni tijoratlashtirish asosiy vazifalarimizdandir."
       ],
       "cta": "Batafsil",
       "cardLabels": {
         "startups": "Startap loyihalar",
-        "itProjects": "IT loyihalar",
-        "investments": "Jalb qilingan investitsiya ($)",
-        "students": "O'qitilgan talabalar"
+        "itProjects": "Ilmiy loyihalar",
+        "investments": "Jalb qilingan mablagʻ ($)",
+        "students": "Ishtirokchi talabalar"
       }
     },
-    "services": {
-      "badge": "Inklyuziv muhit",
-      "sectionTitle": "TUIT INCUBATION CENTER",
-      "sectionDescription": "Hozirgi kunda ushbu markaz 24/7 rejimda ish olib bormoqda. Bu yerda talabalar o‘z startap loyihalarini ishlab chiqishlari uchun barcha sharoitlar mavjud.",
-      "cards": [
-        {
-          "title": "Design",
-          "text": "Sizda gʻoya yoki startap loyiha mavjud lekin uni qanday amalga oshirishni bilmaysiz. Biz sizga bu borada yordam beramiz."
-        },
-        {
-          "title": "Robotics",
-          "text": "Sizning biznesingizga dasturiy taʼminot orqali ko‘maklashamiz va loyihalaringiz rivoji uchun qo‘shimcha taklif va fikrlar kiritamiz."
-        },
-        {
-          "title": "Coworking",
-          "text": "Biz bilan dasturlash sohasida bilim va ko‘nikmalar olishingiz va bu soha bo‘yicha katta malakali dasturchi bo‘lishingiz mumkin."
-        }
-      ],
-      "techTitle": "Biz bilan ishlashda qo'llaniladigan texnologiyalar"
+    "areas": {
+      "badge": "Faoliyat",
+      "title": "Faoliyat yoʻnalishlari",
+      "description": "Tadqiqotlarni rejalashtirishdan tortib natijalarni tijoratlashtirishgacha boʻlgan butun jarayonni qamrab olamiz.",
+      "viewAll": "Barcha yoʻnalishlar"
+    },
+    "highlights": {
+      "projectsBadge": "Loyihalar",
+      "projectsTitle": "Oxirgi loyihalar",
+      "viewAllProjects": "Barcha loyihalar",
+      "labsBadge": "Infratuzilma",
+      "labsTitle": "Laboratoriyalar",
+      "viewAllLabs": "Barcha laboratoriyalar",
+      "openForPartnership": "Hamkorlikka ochiq",
+      "conferencesBadge": "Tadbirlar",
+      "conferencesTitle": "Yaqin konferensiyalar",
+      "viewAllConferences": "Barchasi",
+      "register": "Roʻyxatdan oʻtish",
+      "noConferences": "Hozircha rejalashtirilgan konferensiyalar yoʻq."
     },
     "news": {
-      "title": "Yangiliklar va eʻlonlar",
-      "viewAll": "Barcha loyihalarni ko‘rish"
+      "title": "Yangiliklar va eʼlonlar",
+      "viewAll": "Barcha loyihalar"
     },
     "tasks": {
       "title": "Asosiy vazifalar",
@@ -85,50 +100,73 @@
         "Toshkent axborot texnologiyalari universitetining professor o‘qituvchilari va iqtidorli talabalarini keng jalb etish maqsadida Toshkent IT-park rezidentlari bilan hamkorlikda master-klass, trening, uchrashuvlar va onlayn vebinarlar tashkil etish."
       ]
     },
-    "team": {
-      "title": "Bizning jamoa"
+    "cta": {
+      "badge": "Hamkorlik",
+      "title": "Ilmiy yechim yoki tadqiqot hamkori kerakmi?",
+      "description": "Korxonalar, davlat tashkilotlari va startaplar uchun laboratoriyalarimiz, professorlarimiz va loyiha jamoalarimiz bilan hamkorlikni tashkil qilamiz.",
+      "primary": "Soʻrov yuborish",
+      "secondary": "Hamkorlarimiz"
     },
     "footer": {
-      "newsletterTitle": "Oldinga harakat qilishga va eng soʻnggi maʼlumotlarni olishga tayyormiz.",
-      "newsletterPlaceholder": "Elektron pochtangizni kiriting",
-      "socialTitle": "Bizni kuzatib boring",
-      "usefulLinksTitle": "Foydali havola",
-      "usefulLinks": [
-        "Markaz haqida",
-        "TUIT Incubation Center",
-        "Ilmiy Tadqiqot Loyihalari",
-        "Jurnallar",
-        "Konferensiyalar",
-        "Tijoratlashtirish"
-      ],
+      "description": "Muhammad al-Xorazmiy nomidagi Toshkent axborot texnologiyalari universitetining ilmiy-tadqiqotlar, innovatsiyalar va ilmiy-pedagogik kadrlar tayyorlash boʻlimi.",
+      "cta": "Hamkorlik soʻrovi",
+      "quickLinksTitle": "Boʻlim",
+      "directionsTitle": "Yoʻnalishlar",
       "contactTitle": "Biz bilan aloqa",
-      "contacts": [
-        "TUIT INCUBATION CENTER",
-        "Manzil: Toshkent 100084, Amir Temur shox ko‘chasi 108 uy",
-        "Ish grafigi: Dushanbadan - Jumagacha (9-00 - 18-00 gacha)",
-        "Telefon: +998 71 238 64 15",
-        "E-mail: info@tuit.uz",
-        "Yakshanba dam olish kuni"
-      ],
-      "copyright": "© 2022 TUIT INCUBATION CENTER"
+      "socialTitle": "Bizni kuzatib boring",
+      "copyright": "© {year} TATU Ilmiy-tadqiqotlar va innovatsiyalar boʻlimi"
     }
   },
-  "aboutPage": {
-    "title": "Markaz haqida",
-    "subtitle": "TUIT Incubation Center haqida to'liq ma'lumot",
-    "leadersTitle": "Boshqaruv va xodimlar",
-    "employeesTitle": "Xodimlar ro'yxati:",
-    "addressLabel": "Manzil:",
-    "address": "Toshkent 100084, Amir Temur shox ko'chasi 108 uy",
-    "building": "TATU (E blok)",
-    "paragraphs": [
-      "Muhammad al-Xorazmiy nomidagi Toshkent axborot texnologiyalari universitetining Ilmiy tadqiqot va texnologiyalar transferi markazi.",
-      "Fundamental, amaliy, innovatsion va startap ilmiy-tadqiqot loyihalari tanlovini tashkil etish, reja tuzish va amalga oshirish. Shu bilan birga ilmiy-tadqiqot loyihalarni sonini oshirish, ularda yosh olimlarning ishtirokini kengaytirish va ilmiy faoliyat natijalarini ishlab chiqarishga tadbiq etish.",
-      "Davlat dasturlari doirasida amalga oshirilayotgan loyihalarni yuritish uchun zarur bo‘lgan tashkiliy hujjatlarni rasmiylashtirish, loyihalar smetalarini tuzish va mablag‘larni to‘g‘ri taqsimlanishini nazorat qilish.",
-      "Iqtidorli yoshlar o‘rtasida startap va innovatsion loyihalar tanlovini tashkil etish hamda kichik innovatsion loyihalarning samarali faoliyatini rivojlantirish.",
-      "Universitetning ilmiy ishlari va tadqiqot natijalarini tijoratlashtirish.",
-      "Respublika miqyosda o‘tkaziladigan ilmiy-amaliy anjumanlarni tashkillashtirish."
-    ]
+  "projectStatus": {
+    "ongoing": "Davom etmoqda",
+    "completed": "Yakunlangan"
+  },
+  "projectKind": {
+    "research": "Ilmiy",
+    "startup": "Startap",
+    "commercialization": "Tijorat"
+  },
+  "aboutDepartment": {
+    "title": "Boʻlim haqida",
+    "aboutBadge": "Biz haqimizda",
+    "quickLinksTitle": "Boʻlim sahifalari",
+    "mission": "Missiya",
+    "vision": "Maqsad",
+    "leadership": "Rahbariyat",
+    "reception": "Qabul"
+  },
+  "structurePage": {
+    "title": "Struktura",
+    "subtitle": "Boʻlim rahbariyati va boʻlinmalarining tashkiliy sxemasi"
+  },
+  "areasPage": {
+    "title": "Faoliyat yoʻnalishlari",
+    "subtitle": "Boʻlim shugʻullanadigan asosiy ilmiy va tashkiliy yoʻnalishlar",
+    "ctaText": "Har bir yoʻnalish boʻyicha qanday xizmatlar koʻrsatishimiz bilan tanishing.",
+    "ctaButton": "Xizmatlarimiz"
+  },
+  "servicesPage": {
+    "title": "Xizmatlar",
+    "subtitle": "Olimlar, talabalar va hamkor tashkilotlar uchun qiladigan ishlarimiz",
+    "ctaTitle": "Kerakli xizmatni topa olmadingizmi?",
+    "ctaText": "Vazifangizni yozib qoldiring — mos laboratoriya yoki mutaxassisni topishga yordam beramiz.",
+    "ctaButton": "Biz bilan bogʻlanish"
+  },
+  "contactPage": {
+    "title": "Aloqa",
+    "subtitle": "Savol, taklif yoki hamkorlik soʻrovingizni yuboring",
+    "address": "Manzil",
+    "phone": "Telefon",
+    "email": "Elektron pochta",
+    "hours": "Ish vaqti",
+    "mapTitle": "TATU joylashuvi xaritada",
+    "formTitle": "Xabar yuborish",
+    "formSubtitle": "Soʻrovingizni olganimizdan soʻng mutaxassisimiz siz bilan bogʻlanadi."
+  },
+  "notFoundPage": {
+    "title": "Sahifa topilmadi",
+    "subtitle": "Siz qidirgan sahifa mavjud emas yoki koʻchirilgan",
+    "backHome": "Bosh sahifaga qaytish"
   },
   "incubationPage": {
     "title": "TUIT Incubation Center",
@@ -169,16 +207,18 @@
     "journalType": "Jurnal turi *",
     "noJournal": "Jurnal mavjud emas",
     "articleUpload": "Maqola yuborish *",
-    "chooseFile": "Fayl tanlash",
-    "fileNotSelected": "Fayl tanlanmagan",
     "send": "Yuborish",
     "contactTitle": "Biz bilan aloqa",
     "contactSubtitle": "Xabarni olishimiz bilanoq, biz siz bilan bog'lanamiz",
     "contactHours": "Biz mavjudmiz 24/7. Hozir qo'ng'iroq qiling.",
     "emailLabel": "Email:",
     "addressLabel": "Manzil:",
-    "requiredError": "Iltimos, barcha majburiy maydonlarni to'ldiring.",
-    "success": "Maqola yuborish so'rovi qabul qilindi."
+    "requiredError": "Iltimos, F.I.Sh., elektron pochta, maqola nomi va fayl maydonlarini toʻldiring.",
+    "success": "Maqola yuborish so'rovi qabul qilindi.",
+    "articleName": "Maqola nomi",
+    "abstract": "Annotatsiya",
+    "keywords": "Kalit soʻzlar",
+    "keywordsHint": "Vergul bilan ajrating"
   },
   "commercializationPage": {
     "title": "Tijoratlashtirish",
@@ -197,16 +237,195 @@
     "notFoundDesc": "Kechirasiz, bu loyiha mavjud emas yoki o‘chirilgan.",
     "back": "Orqaga qaytish"
   },
-  "teamSection": {
-    "title": "Bizning jamoa",
-    "badge": "TUIT INCUBATION"
-  },
   "login": {
     "title": "Admin panel",
-    "subtitle": "Test muhiti: kirish uchun login va parolga admin yozing",
-    "error": "Xato! Test uchun Login: admin, Parol: admin ni kiriting.",
-    "username": "Login",
+    "subtitle": "Davom etish uchun tizimga kiring",
+    "error": "Email yoki parol noto‘g‘ri.",
+    "username": "Email",
     "password": "Parol",
     "submit": "Tizimga kirish"
+  },
+  "forms": {
+    "required": "Iltimos, majburiy (*) maydonlarni toʻldiring.",
+    "contactRequired": "Telefon yoki elektron pochtani kiriting.",
+    "invalidEmail": "Elektron pochta manzili notoʻgʻri.",
+    "fileTooLarge": "Fayl hajmi 10 MB dan oshmasligi kerak.",
+    "fileType": "Faqat quyidagi formatlar qabul qilinadi: {types}.",
+    "fileHint": "{types} formatlari, 10 MB gacha.",
+    "submitError": "Maʼlumotni yuborib boʻlmadi. Birozdan soʻng qayta urinib koʻring.",
+    "sending": "Yuborilmoqda...",
+    "submit": "Yuborish",
+    "contactHint": "Telefon yoki elektron pochtadan kamida bittasini kiriting.",
+    "chooseFile": "Fayl tanlash",
+    "noFile": "Fayl tanlanmagan",
+    "fields": {
+      "fullName": "F.I.Sh.",
+      "organization": "Tashkilot",
+      "phone": "Telefon",
+      "email": "Elektron pochta",
+      "message": "Xabar"
+    }
+  },
+  "partnerRequest": {
+    "title": "Hamkorlik taklifi",
+    "subtitle": "Taklifingizni yozing, mutaxassisimiz siz bilan bogʻlanadi.",
+    "button": "Hamkorlik taklifi yuborish",
+    "success": "Rahmat! Hamkorlik taklifingiz qabul qilindi.",
+    "targets": {
+      "lab": "Laboratoriya",
+      "project": "Loyiha",
+      "professor": "Ekspert",
+      "general": "Umumiy"
+    }
+  },
+  "application": {
+    "cta": "Loyihani roʻyxatdan oʻtkazish",
+    "title": "Loyihani roʻyxatdan oʻtkazish",
+    "subtitle": "Startap, ilmiy yoki tijoratlashtirish loyihangiz haqida maʼlumot qoldiring.",
+    "projectTitle": "Loyiha nomi",
+    "projectKind": "Loyiha turi",
+    "projectDescription": "Loyiha tavsifi",
+    "presentation": "Taqdimot yoki hujjat",
+    "success": "Rahmat! Arizangiz qabul qilindi, tez orada siz bilan bogʻlanamiz."
+  },
+  "catalog": {
+    "all": "Barchasi",
+    "allLabs": "Barcha laboratoriyalar",
+    "allYears": "Barcha yillar",
+    "direction": "Yoʻnalish",
+    "directions": "Yoʻnalishlar",
+    "lab": "Laboratoriya",
+    "year": "Yil",
+    "head": "Rahbar",
+    "noResults": "Tanlangan filtrlar boʻyicha hech narsa topilmadi.",
+    "resetFilters": "Filtrlarni tozalash",
+    "notFound": "Soʻralgan sahifa topilmadi yoki oʻchirilgan."
+  },
+  "labsPage": {
+    "title": "Laboratoriyalar",
+    "subtitle": "Zamonaviy jihozlangan ilmiy laboratoriyalar, ularning yoʻnalishlari va jamoasi.",
+    "openOnly": "Faqat hamkorlikka ochiqlari",
+    "ctaTitle": "Laboratoriya bilan hamkorlik qilmoqchimisiz?",
+    "ctaText": "Qoʻshma tadqiqot, buyurtma asosidagi ishlanma yoki jihozlardan foydalanish boʻyicha taklif yuboring.",
+    "backToList": "Laboratoriyalar roʻyxatiga qaytish"
+  },
+  "labDetail": {
+    "equipment": "Jihozlar",
+    "team": "Jamoa",
+    "noTeam": "Jamoa aʼzolari haqida maʼlumot hozircha yoʻq.",
+    "projects": "Laboratoriya loyihalari",
+    "noProjects": "Loyihalar haqida maʼlumot hozircha yoʻq.",
+    "partnershipLimited": "Hamkorlik cheklangan",
+    "partnershipText": "Qoʻshma loyiha, buyurtma asosidagi tadqiqot yoki jihozlardan foydalanish boʻyicha taklif yuboring."
+  },
+  "professorsPage": {
+    "title": "Professorlar va ekspertlar",
+    "subtitle": "Boʻlim olimlari, ularning ilmiy qiziqishlari va olib borayotgan loyihalari.",
+    "backToList": "Ekspertlar roʻyxatiga qaytish"
+  },
+  "professorDetail": {
+    "bio": "Qisqacha maʼlumot",
+    "interests": "Ilmiy qiziqishlar",
+    "projects": "Rahbarlik qilgan loyihalari",
+    "noProjects": "Loyihalar haqida maʼlumot hozircha yoʻq.",
+    "contactExpert": "Ekspert bilan bogʻlanish"
+  },
+  "projectsPage": {
+    "title": "Loyihalar",
+    "subtitle": "Boʻlimda amalga oshirilayotgan va yakunlangan ilmiy hamda innovatsion loyihalar.",
+    "backToList": "Loyihalar roʻyxatiga qaytish",
+    "tabs": {
+      "ongoing": "Davom etayotgan",
+      "completed": "Yakunlangan"
+    }
+  },
+  "projectDetail": {
+    "results": "Natijalar",
+    "lead": "Masʼul professor",
+    "partnershipText": "Loyihaga sarmoya kiritish, pilot sinov yoki natijalarni joriy etish boʻyicha taklif yuboring."
+  },
+  "portfolioPage": {
+    "title": "Portfolio",
+    "subtitle": "Hamkorlarimiz uchun bajarilgan ishlar va muvaffaqiyatli keyslar.",
+    "problem": "Muammo",
+    "solution": "Yechim",
+    "result": "Natija"
+  },
+  "conferencesPage": {
+    "title": "Konferensiyalar",
+    "subtitle": "Boʻlim tashkil etadigan va ishtirok etadigan ilmiy konferensiyalar hamda forumlar.",
+    "upcoming": "Boʻlajak konferensiyalar",
+    "past": "Oʻtgan konferensiyalar",
+    "noPast": "Oʻtgan konferensiyalar haqida maʼlumot hozircha yoʻq."
+  },
+  "search": {
+    "placeholder": "Masalan: sunʼiy intellekt, kiberxavfsizlik yoki IoT",
+    "button": "Qidirish",
+    "chipsLabel": "Tez qidiruv:",
+    "chips": [
+      "AI",
+      "Kiberxavfsizlik",
+      "IoT",
+      "Data Science",
+      "Telekommunikatsiya"
+    ]
+  },
+  "searchPage": {
+    "title": "Aqlli qidiruv",
+    "subtitle": "Kalit soʻz orqali boʻlimdagi mos laboratoriya, loyiha va ekspertlarni toping.",
+    "resultsFor": "«{query}» boʻyicha natijalar",
+    "idleText": "Kalit soʻz kiriting yoki tez qidiruv chiplaridan birini tanlang. Katalogni toʻliq koʻrish ham mumkin:",
+    "errorTitle": "Qidiruvni bajarib boʻlmadi",
+    "errorText": "Server bilan bogʻlanishda xatolik yuz berdi. Birozdan soʻng qayta urinib koʻring.",
+    "retry": "Qayta urinish",
+    "fallbackNotice": "Qidiruv xizmati hali ulanmagan, natijalar demo maʼlumotlardan olindi.",
+    "expandedTerms": "Sinonimlar bilan ham qidirildi:",
+    "emptyTitle": "«{query}» boʻyicha hech narsa topilmadi",
+    "emptyText": "Boshqa soʻz bilan qidirib koʻring yoki umumiy hamkorlik soʻrovini yuboring.",
+    "similarTags": "Balki shularni nazarda tutgandirsiz:",
+    "popularTags": "Mashhur yoʻnalishlar:",
+    "generalRequest": "Umumiy soʻrov yuborish"
+  },
+  "searchResults": {
+    "sections": {
+      "labs": "Laboratoriyalar",
+      "ongoing_projects": "Davom etayotgan loyihalar",
+      "completed_projects": "Yakunlangan loyihalar",
+      "professors": "Professorlar / ekspertlar"
+    },
+    "sectionEmpty": "Bu boʻlimda mos natija yoʻq.",
+    "details": "Batafsil",
+    "typeLabel": "Tur",
+    "types": {
+      "lab": "Laboratoriya",
+      "project": "Loyiha",
+      "professor": "Professor"
+    },
+    "openOnly": "Faqat hamkorlikka ochiqlar",
+    "jumpTo": "Natija boʻlimlari"
+  },
+  "partnersPage": {
+    "title": "Hamkorlar uchun",
+    "subtitle": "Kompaniya va tashkilotlar uchun boʻlimning ilmiy salohiyatidan foydalanish imkoniyatlari.",
+    "steps": {
+      "find": {
+        "title": "Qidiring",
+        "text": "Kalit soʻz orqali vazifangizga mos laboratoriya, loyiha yoki ekspertni toping."
+      },
+      "choose": {
+        "title": "Tanlang",
+        "text": "Jihozlar, jamoa, natijalar va hamkorlik holatini solishtiring."
+      },
+      "propose": {
+        "title": "Taklif yuboring",
+        "text": "Bir tugma bilan aniq laboratoriya, loyiha yoki ekspertga hamkorlik taklifini yuboring."
+      }
+    },
+    "searchTitle": "Mos hamkorni toping",
+    "searchText": "Masalan: AI, kiberxavfsizlik, IoT yoki data science.",
+    "openCatalogTitle": "Hamkorlikka ochiq imkoniyatlar",
+    "catalogTitle": "Barcha imkoniyatlar",
+    "ctaTitle": "Mos variant topmadingizmi?",
+    "ctaText": "Vazifangizni yozib qoldiring, mutaxassislarimiz sizga mos jamoani tanlab berishadi."
   }
 }

@@ -1,11 +1,16 @@
 <script setup>
-import { ref, onMounted, computed, watch } from 'vue'
+import { ref, reactive, onMounted, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import HeaderSection from '../components/sections/HeaderSection.vue'
 import FooterSection from '../components/sections/FooterSection.vue'
+import FormField from '../components/forms/FormField.vue'
+import FileField from '../components/forms/FileField.vue'
+import FormAlert from '../components/forms/FormAlert.vue'
 import { supabase } from '../supabase'
 import { useHomepageContent } from '../composables/useHomepageContent'
 import { useLocalizedContent } from '../composables/useLocalizedContent'
+import { submitArticle } from '../services/departmentApi'
+import { DOCUMENT_EXTENSIONS, cleanPayload, isValidEmail, validateFile } from '../utils/validation'
 
 const { t } = useI18n()
 const { content } = useHomepageContent()
@@ -38,40 +43,61 @@ const defaultJournals = [
   }
 ]
 
-const journals = ref([...defaultJournals])
-const articleForm = ref({
-  fullName: '',
-  email: '',
-  phone: '',
-  journalTitle: '',
-  file: null,
-})
-const articleFileName = ref(t('journalsPage.fileNotSelected'))
+const ACCEPT = DOCUMENT_EXTENSIONS.map((extension) => `.${extension}`).join(',')
 
+const journals = ref([...defaultJournals])
 const journalOptions = computed(() => journals.value.map(journal => journal.title).filter(Boolean))
 
-const handleArticleFileChange = (event) => {
-  const selectedFile = event.target.files?.[0] || null
-  articleForm.value.file = selectedFile
-  articleFileName.value = selectedFile ? selectedFile.name : t('journalsPage.fileNotSelected')
+const emptyArticleForm = () => ({
+  full_name: '',
+  organization: '',
+  email: '',
+  phone: '',
+  journal: journalOptions.value[0] ?? '',
+  article_title: '',
+  abstract: '',
+  keywords: '',
+})
+const articleForm = reactive(emptyArticleForm())
+const articleFile = ref(null)
+const sending = ref(false)
+const errorMessage = ref('')
+const successMessage = ref('')
+
+const validateArticle = (payload) => {
+  if (!payload.full_name || !payload.email || !payload.article_title || !articleFile.value) return t('journalsPage.requiredError')
+  if (!isValidEmail(payload.email)) return t('forms.invalidEmail')
+  const fileError = validateFile(articleFile.value, DOCUMENT_EXTENSIONS)
+  return fileError ? t(`forms.${fileError}`, { types: DOCUMENT_EXTENSIONS.join(', ') }) : ''
 }
 
-const submitArticle = () => {
-  if (!articleForm.value.fullName || !articleForm.value.email || !articleForm.value.phone || !articleForm.value.journalTitle || !articleForm.value.file) {
-    alert(t('journalsPage.requiredError'))
-    return
-  }
+const sendArticle = async () => {
+  errorMessage.value = ''
+  successMessage.value = ''
+  const payload = cleanPayload(articleForm)
+  errorMessage.value = validateArticle(payload)
+  if (errorMessage.value) return
 
-  alert(t('journalsPage.success'))
-  articleForm.value = { fullName: '', email: '', phone: '', journalTitle: '', file: null }
-  articleFileName.value = t('journalsPage.fileNotSelected')
+  sending.value = true
+  try {
+    const keywords = (payload.keywords ?? '').split(',').map((keyword) => keyword.trim()).filter(Boolean)
+    await submitArticle({ ...payload, keywords }, articleFile.value)
+    successMessage.value = t('journalsPage.success')
+    Object.assign(articleForm, emptyArticleForm())
+    articleFile.value = null
+  } catch (error) {
+    console.error(error)
+    errorMessage.value = t('forms.submitError')
+  } finally {
+    sending.value = false
+  }
 }
 
 const loadJournals = async () => {
   const localized = await getLocalizedValue(supabase, 'site_journals', defaultJournals)
   journals.value = Array.isArray(localized) && localized.length > 0 ? localized : [...defaultJournals]
-  if (journalOptions.value.length > 0) {
-    articleForm.value.journalTitle = journalOptions.value[0]
+  if (!journalOptions.value.includes(articleForm.journal)) {
+    articleForm.journal = journalOptions.value[0] ?? ''
   }
 }
 
@@ -174,42 +200,58 @@ watch(locale, async () => {
           <div class="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 shadow-sm">
             <h3 class="text-4xl md:text-5xl font-black text-[#0f172a] mb-8">{{ t('journalsPage.articleTitle') }}</h3>
 
-            <form @submit.prevent="submitArticle" class="space-y-5">
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-sm font-semibold text-[#334155] mb-2">{{ t('journalsPage.fullName') }}</label>
-                  <input v-model="articleForm.fullName" type="text" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-[#0f766e] focus:ring-1 focus:ring-[#0f766e]/20" />
-                </div>
-                <div>
-                  <label class="block text-sm font-semibold text-[#334155] mb-2">{{ t('journalsPage.email') }}</label>
-                  <input v-model="articleForm.email" type="email" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-[#0f766e] focus:ring-1 focus:ring-[#0f766e]/20" />
-                </div>
+            <form class="flex flex-col gap-5" novalidate @submit.prevent="sendArticle">
+              <FormAlert type="success" :message="successMessage" />
+              <FormAlert :message="errorMessage" />
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <FormField :label="t('journalsPage.fullName')" required>
+                  <input v-model="articleForm.full_name" type="text" maxlength="200" autocomplete="name" class="form-input" />
+                </FormField>
+                <FormField :label="t('forms.fields.organization')">
+                  <input v-model="articleForm.organization" type="text" maxlength="300" autocomplete="organization" class="form-input" />
+                </FormField>
+                <FormField :label="t('journalsPage.email')" required>
+                  <input v-model="articleForm.email" type="email" maxlength="320" autocomplete="email" class="form-input" />
+                </FormField>
+                <FormField :label="t('journalsPage.phone')">
+                  <input v-model="articleForm.phone" type="tel" maxlength="50" autocomplete="tel" class="form-input" />
+                </FormField>
               </div>
 
-              <div>
-                <label class="block text-sm font-semibold text-[#334155] mb-2">{{ t('journalsPage.phone') }}</label>
-                <input v-model="articleForm.phone" type="text" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-[#0f766e] focus:ring-1 focus:ring-[#0f766e]/20" />
-              </div>
-
-              <div>
-                <label class="block text-sm font-semibold text-[#334155] mb-2">{{ t('journalsPage.journalType') }}</label>
-                <select v-model="articleForm.journalTitle" class="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white focus:outline-none focus:border-[#0f766e] focus:ring-1 focus:ring-[#0f766e]/20">
-                  <option v-for="(journalTitle, optionIndex) in journalOptions" :key="optionIndex" :value="journalTitle">{{ journalTitle }}</option>
+              <FormField :label="t('journalsPage.journalType')">
+                <select v-model="articleForm.journal" class="form-input">
+                  <option v-for="journalTitle in journalOptions" :key="journalTitle" :value="journalTitle">{{ journalTitle }}</option>
                   <option v-if="journalOptions.length === 0" value="">{{ t('journalsPage.noJournal') }}</option>
                 </select>
-              </div>
+              </FormField>
 
-              <div>
-                <label class="block text-sm font-semibold text-[#334155] mb-2">{{ t('journalsPage.articleUpload') }}</label>
-                <label class="inline-flex items-center gap-3 px-4 py-2.5 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
-                  <span class="text-sm font-medium text-[#0f172a]">{{ t('journalsPage.chooseFile') }}</span>
-                  <input type="file" class="hidden" @change="handleArticleFileChange" accept=".pdf,.doc,.docx" />
-                  <span class="text-sm text-[#475569]">{{ articleFileName }}</span>
-                </label>
-              </div>
+              <FormField :label="t('journalsPage.articleName')" required>
+                <input v-model="articleForm.article_title" type="text" maxlength="500" class="form-input" />
+              </FormField>
 
-              <button type="submit" class="bg-[#0f766e] hover:bg-[#0d5f59] text-white px-8 py-3 rounded-lg font-semibold transition-colors">
-                {{ t('journalsPage.send') }}
+              <FormField :label="t('journalsPage.abstract')">
+                <textarea v-model="articleForm.abstract" rows="4" maxlength="5000" class="form-input resize-y"></textarea>
+              </FormField>
+
+              <FormField :label="t('journalsPage.keywords')">
+                <input v-model="articleForm.keywords" type="text" maxlength="500" :placeholder="t('journalsPage.keywordsHint')" class="form-input" />
+              </FormField>
+
+              <FileField
+                v-model="articleFile"
+                :label="t('journalsPage.articleUpload')"
+                :accept="ACCEPT"
+                required
+                :hint="t('forms.fileHint', { types: DOCUMENT_EXTENSIONS.join(', ') })"
+              />
+
+              <button
+                type="submit"
+                :disabled="sending"
+                class="w-fit bg-[#0f766e] hover:bg-[#0d5f59] text-white px-8 py-3 rounded-lg font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                {{ sending ? t('forms.sending') : t('journalsPage.send') }}
               </button>
             </form>
           </div>
@@ -228,7 +270,6 @@ watch(locale, async () => {
               <div>
                 <p class="text-sm text-[#64748b] mb-2">{{ t('journalsPage.emailLabel') }}</p>
                 <p class="font-semibold">info@tuit.uz</p>
-                <p class="font-semibold">info@yourwebsite.com</p>
               </div>
 
               <div>

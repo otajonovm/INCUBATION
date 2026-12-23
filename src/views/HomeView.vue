@@ -2,10 +2,10 @@
 import HeaderSection from '../components/sections/HeaderSection.vue'
 import HeroSection from '../components/sections/HeroSection.vue'
 import StatsSection from '../components/sections/StatsSection.vue'
-import ServicesLogosSection from '../components/sections/ServicesLogosSection.vue'
+import ActivityAreasSection from '../components/sections/ActivityAreasSection.vue'
+import HighlightsSection from '../components/sections/HighlightsSection.vue'
 import NewsCarouselSection from '../components/sections/NewsCarouselSection.vue'
-import TasksSection from '../components/sections/TasksSection.vue'
-import TeamCarouselSection from '../components/sections/TeamCarouselSection.vue'
+import PartnershipCtaSection from '../components/sections/PartnershipCtaSection.vue'
 import FooterSection from '../components/sections/FooterSection.vue'
 import { useHomepageContent } from '../composables/useHomepageContent'
 
@@ -18,10 +18,10 @@ const { content } = useHomepageContent()
     <main class="overflow-x-hidden">
       <HeroSection :hero="content.hero" />
       <StatsSection :stats="content.stats" />
-      <ServicesLogosSection :services="content.services" />
+      <ActivityAreasSection />
+      <HighlightsSection />
       <NewsCarouselSection :news="content.news" />
-      <TasksSection :tasks="content.tasks" />
-      <TeamCarouselSection :team="content.team" />
+      <PartnershipCtaSection />
     </main>
     <FooterSection :footer="content.footer" />
   </div>
