@@ -7,10 +7,15 @@ import { useLocalize } from '../composables/useLocalize'
 import { fetchDepartmentInfo } from '../services/departmentApi'
 import { departmentInfo as fallbackInfo } from '../data/departmentFallback'
 import { storageImageUrl, handleImageError } from '../utils/media'
+import { computed } from 'vue'
 
 const { t } = useI18n()
 const { tr } = useLocalize()
 const { data: info } = useRemoteData(fetchDepartmentInfo, fallbackInfo)
+const contacts = computed(() => ({ ...fallbackInfo.contacts, ...(info.value?.contacts ?? {}) }))
+const patents = computed(() => (Array.isArray(contacts.value.patents) ? contacts.value.patents : fallbackInfo.contacts.patents))
+const resources = computed(() => (Array.isArray(contacts.value.resources) ? contacts.value.resources : fallbackInfo.contacts.resources))
+const notes = computed(() => ({ ...fallbackInfo.contacts.notes, ...(contacts.value.notes ?? {}) }))
 
 const quickLinks = [
   { to: '/structure', icon: 'users', key: 'structure' },
@@ -60,7 +65,7 @@ const quickLinks = [
       </article>
     </section>
 
-    <section v-if="info.leadership?.length">
+    <section v-if="info.leadership?.length" class="mb-20">
       <h2 class="m-0 mb-8 text-3xl md:text-4xl font-extrabold text-[#1a2744]">{{ t('aboutDepartment.leadership') }}</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <article
@@ -82,6 +87,56 @@ const quickLinks = [
             </ul>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section v-if="patents.length" class="mb-20">
+      <h2 class="m-0 mb-3 text-3xl md:text-4xl font-extrabold text-[#1a2744]">{{ t('aboutDepartment.patentsTitle') }}</h2>
+      <p class="m-0 mb-8 text-[#53627f] text-base md:text-lg">{{ t('aboutDepartment.patentsIntro') }}</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article v-for="patent in patents" :key="patent.number" class="rounded-[28px] bg-white border border-gray-100 overflow-hidden shadow-[0_15px_30px_rgba(0,0,0,0.03)]">
+          <a v-if="patent.image_url" :href="patent.image_url" target="_blank" rel="noopener noreferrer" class="block bg-[#f8f9fc]">
+            <img :src="storageImageUrl(patent.image_url)" :alt="patent.number" class="w-full h-64 object-contain" @error="handleImageError" />
+          </a>
+          <div class="p-6">
+            <p class="m-0 text-sm font-bold text-[#ff6224] uppercase tracking-wider">{{ patent.number }} · {{ tr(patent.kind) }}</p>
+            <h3 class="m-0 mt-2 mb-3 text-lg font-extrabold text-[#1a2744] leading-snug">{{ tr(patent.title) }}</h3>
+            <p class="m-0 text-sm text-[#53627f] leading-relaxed">{{ patent.authors }}</p>
+            <p class="m-0 mt-3 text-sm font-semibold text-[#1a2744]">{{ t('aboutDepartment.registeredOn') }}: {{ patent.registered_on }}</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+      <article class="rounded-[28px] bg-white border border-gray-100 p-6 md:p-8 shadow-[0_15px_30px_rgba(0,0,0,0.03)]">
+        <h3 class="m-0 mb-3 text-xl font-bold text-[#1a2744]">{{ t('aboutDepartment.incubationTitle') }}</h3>
+        <p class="m-0 text-[#53627f] leading-relaxed">{{ tr(notes.incubation) }}</p>
+      </article>
+      <article class="rounded-[28px] bg-white border border-gray-100 p-6 md:p-8 shadow-[0_15px_30px_rgba(0,0,0,0.03)]">
+        <h3 class="m-0 mb-3 text-xl font-bold text-[#1a2744]">{{ t('aboutDepartment.councilTitle') }}</h3>
+        <p class="m-0 text-[#53627f] leading-relaxed">{{ tr(notes.council) }}</p>
+      </article>
+      <article class="rounded-[28px] bg-white border border-gray-100 p-6 md:p-8 shadow-[0_15px_30px_rgba(0,0,0,0.03)]">
+        <h3 class="m-0 mb-3 text-xl font-bold text-[#1a2744]">{{ t('aboutDepartment.monitoringTitle') }}</h3>
+        <p class="m-0 text-[#53627f] leading-relaxed">{{ tr(notes.monitoring) }}</p>
+      </article>
+    </section>
+
+    <section v-if="resources.length">
+      <h2 class="m-0 mb-8 text-3xl md:text-4xl font-extrabold text-[#1a2744]">{{ t('aboutDepartment.resourcesTitle') }}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a
+          v-for="resource in resources"
+          :key="resource.url"
+          :href="resource.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-between gap-4 rounded-2xl bg-white border border-gray-100 px-5 py-4 font-semibold text-[#1a2744] hover:border-[#2c4deb]/30 hover:text-[#2c4deb] transition-colors"
+        >
+          <span>{{ tr(resource.label) }}</span>
+          <AppIcon name="arrow-up-right" class="w-4 h-4 shrink-0" />
+        </a>
       </div>
     </section>
   </PageLayout>

@@ -1,11 +1,15 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppIcon from '../common/AppIcon.vue'
 import ApplicationModal from '../forms/ApplicationModal.vue'
 import SmartSearchBar from '../search/SmartSearchBar.vue'
+import { useRemoteData } from '../../composables/useRemoteData'
+import { useLocalize } from '../../composables/useLocalize'
+import { fetchDepartmentInfo } from '../../services/departmentApi'
+import { departmentInfo as fallbackInfo } from '../../data/departmentFallback'
 
-defineProps({
+const props = defineProps({
   hero: {
     type: Object,
     required: true,
@@ -13,7 +17,10 @@ defineProps({
 })
 
 const { t } = useI18n()
+const { tr } = useLocalize()
+const { data: info } = useRemoteData(fetchDepartmentInfo, fallbackInfo)
 const applicationOpen = ref(false)
+const heroTitle = computed(() => tr(info.value?.name) || props.hero.title)
 </script>
 
 <template>
@@ -47,7 +54,7 @@ const applicationOpen = ref(false)
         :enter="{ opacity: 1, y: 0, transition: { duration: 800, type: 'spring' } }"
         class="m-0 mb-5 text-3xl sm:text-4xl md:text-5xl lg:text-[60px] font-extrabold tracking-tight leading-[1.12] drop-shadow-lg"
       >
-        {{ hero.title }}
+        {{ heroTitle }}
       </h1>
 
       <p

@@ -17,10 +17,14 @@ const { data: info } = useRemoteData(fetchDepartmentInfo, fallbackInfo)
 
 const contacts = computed(() => ({ ...fallbackInfo.contacts, ...(info.value?.contacts ?? {}) }))
 
+const telHref = (phone) => `tel:${String(phone ?? '').replace(/[^\d+]/g, '')}`
+const phoneLabel = computed(() => [contacts.value.phone, contacts.value.phone_secondary].filter(Boolean).join(', '))
+const emailLabel = computed(() => [contacts.value.email, contacts.value.email_secondary].filter(Boolean).join(', '))
+
 const contactCards = computed(() => [
   { icon: 'map-pin', label: t('contactPage.address'), value: tr(contacts.value.address) },
-  { icon: 'phone', label: t('contactPage.phone'), value: contacts.value.phone, href: `tel:${contacts.value.phone.replace(/\s/g, '')}` },
-  { icon: 'mail', label: t('contactPage.email'), value: contacts.value.email, href: `mailto:${contacts.value.email}` },
+  { icon: 'phone', label: t('contactPage.phone'), value: phoneLabel.value, href: telHref(contacts.value.phone) },
+  { icon: 'mail', label: t('contactPage.email'), value: emailLabel.value, href: `mailto:${contacts.value.email}` },
   { icon: 'clock', label: t('contactPage.hours'), value: tr(contacts.value.working_hours) },
 ])
 </script>

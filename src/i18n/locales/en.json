@@ -21,7 +21,7 @@
     "partners": "Partners",
     "contact": "Contact",
     "brand": "TUIT",
-    "brandSubtitle": "Research & Innovation Department",
+    "brandSubtitle": "AI and innovation ecosystem",
     "cta": "Partner with us",
     "ariaLabel": "Main navigation",
     "toggleMenu": "Open or close menu",
@@ -47,29 +47,29 @@
   "homePage": {
     "hero": {
       "badge": "TUIT named after Muhammad al-Khwarizmi",
-      "title": "Department of Research, Innovation and Academic Staff Training",
-      "description": "Find laboratories, professors, projects and partnership opportunities in one place. Let's bring research results into practice together.",
+      "title": "Department of Artificial Intelligence and Innovation Ecosystem Development",
+      "description": "Find research and startup projects, the incubation center, patents, and commercialization in one place.",
       "primaryCta": "About the department",
       "secondaryCta": "Partnership request"
     },
     "stats": {
       "title": "The department in numbers",
       "description": [
-        "The department coordinates fundamental, applied and innovation research across the university and supports its laboratories and young scientists.",
-        "Our key goals are deploying research results with industry partners, incubating startups and commercializing new technologies."
+        "In the past three years, research covered 3 fundamental, 10 applied, 12 innovation, and 2 joint international projects.",
+        "In the same period, 42 economic contracts worth more than 5.0 billion UZS were concluded. In 2024, university researchers received 3 patents."
       ],
       "cta": "Learn more",
       "cardLabels": {
-        "startups": "Startup projects",
-        "itProjects": "Research projects",
-        "investments": "Funding attracted ($)",
-        "students": "Participating students"
+        "startups": "Economic contracts",
+        "itProjects": "Research projects (3 years)",
+        "investments": "Project funding, UZS",
+        "students": "Patents in 2024"
       }
     },
     "areas": {
       "badge": "Activity",
       "title": "Areas of activity",
-      "description": "We cover the full cycle — from planning research to commercializing its results.",
+      "description": "Contest submissions, project administration, youth innovation, commercialization, and scientific-practical conferences.",
       "viewAll": "All areas"
     },
     "highlights": {
@@ -93,11 +93,11 @@
     "tasks": {
       "title": "Main tasks",
       "points": [
-        "Support startup projects of professors, researchers, master's students and talented students;",
-        "Select talented young developers through startup competitions and contests;",
-        "Increase student engagement in the 'One Million Programmers' initiative and broaden participation;",
-        "Develop and implement software products for the university and organizations through the incubation center;",
-        "Organize master classes, trainings, meetings and webinars with IT Park residents."
+        "Organize submission of research and startup projects to contests of the Agency for Innovative Development and ministries;",
+        "Prepare project documents and budgets, oversee fund allocation, and monitor reports for state-program projects;",
+        "Hold startup and innovation contests for talented young people and support students’ small innovation projects;",
+        "Commercialize university research and research results;",
+        "Organize national scientific-practical conferences."
       ]
     },
     "cta": {
@@ -108,13 +108,13 @@
       "secondary": "Our partners"
     },
     "footer": {
-      "description": "Department of Research, Innovation and Academic Staff Training at Tashkent University of Information Technologies named after Muhammad al-Khwarizmi.",
+      "description": "Department of Artificial Intelligence and Innovation Ecosystem Development at Tashkent University of Information Technologies named after Muhammad al-Khwarizmi.",
       "cta": "Partnership request",
       "quickLinksTitle": "Department",
       "directionsTitle": "Programs",
       "contactTitle": "Contact us",
       "socialTitle": "Follow us",
-      "copyright": "© {year} TUIT Research & Innovation Department"
+      "copyright": "© {year} TUIT Department of Artificial Intelligence and Innovation Ecosystem Development"
     }
   },
   "projectStatus": {
@@ -133,7 +133,14 @@
     "mission": "Mission",
     "vision": "Vision",
     "leadership": "Leadership",
-    "reception": "Office hours"
+    "reception": "Office hours",
+    "patentsTitle": "Patents in 2024",
+    "patentsIntro": "University researchers, scientists, and students can obtain a patent for an invention or utility model. Three patents were granted in 2024.",
+    "registeredOn": "Registered on",
+    "incubationTitle": "TUIT Incubation Center",
+    "councilTitle": "Scientific and Technical Council",
+    "monitoringTitle": "Research activity monitoring",
+    "resourcesTitle": "Useful links"
   },
   "structurePage": {
     "title": "Structure",
@@ -173,6 +180,7 @@
     "subtitle": "TUIT Incubation Center activities",
     "descriptionTitle": "Activities of TUIT INCUBATION CENTER at TUIT named after Muhammad al-Khwarizmi",
     "descriptionParagraphs": [
+      "The TUIT Incubation Center under the department is open to students 24/7 and helps them carry out startup projects.",
       "The center monitors, selects and incubates startup ideas, develops software products and supports implementation.",
       "The center has coworking, design, robotics and special zones for developers where students realize their ideas.",
       "Work is carried out on memorandums with enterprises and presentations of student projects to investors.",

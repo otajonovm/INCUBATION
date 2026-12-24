@@ -86,11 +86,11 @@ const socials = computed(() =>
           </li>
           <li class="flex gap-3">
             <AppIcon name="phone" class="w-5 h-5 shrink-0 text-[#FF6A28] mt-0.5" />
-            <a :href="`tel:${contacts.phone.replace(/\s/g, '')}`" class="hover:text-[#FF6A28] transition-colors">{{ contacts.phone }}</a>
+            <a :href="`tel:${String(contacts.phone ?? '').replace(/[^\d+]/g, '')}`" class="hover:text-[#FF6A28] transition-colors">{{ [contacts.phone, contacts.phone_secondary].filter(Boolean).join(', ') }}</a>
           </li>
           <li class="flex gap-3">
             <AppIcon name="mail" class="w-5 h-5 shrink-0 text-[#FF6A28] mt-0.5" />
-            <a :href="`mailto:${contacts.email}`" class="hover:text-[#FF6A28] transition-colors">{{ contacts.email }}</a>
+            <a :href="`mailto:${contacts.email}`" class="hover:text-[#FF6A28] transition-colors">{{ [contacts.email, contacts.email_secondary].filter(Boolean).join(', ') }}</a>
           </li>
           <li class="flex gap-3">
             <AppIcon name="clock" class="w-5 h-5 shrink-0 text-[#FF6A28] mt-0.5" />

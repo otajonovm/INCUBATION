@@ -8,10 +8,19 @@ import TasksSection from '../components/sections/TasksSection.vue'
 import { useHomepageContent } from '../composables/useHomepageContent'
 import { useLocalizedContent } from '../composables/useLocalizedContent'
 import { supabase } from '../supabase'
+import { useRemoteData } from '../composables/useRemoteData'
+import { fetchDepartmentInfo } from '../services/departmentApi'
+import { departmentInfo as fallbackInfo } from '../data/departmentFallback'
+import { storageImageUrl, handleImageError } from '../utils/media'
 
 const { t, tm } = useI18n()
 const { content } = useHomepageContent()
 const { locale, getLocalizedValue } = useLocalizedContent()
+const { data: department } = useRemoteData(fetchDepartmentInfo, fallbackInfo)
+const gallery = computed(() => {
+  const images = department.value?.contacts?.gallery
+  return Array.isArray(images) && images.length ? images : fallbackInfo.contacts.gallery
+})
 
 const newsData = ref([])
 const tasksData = computed(() => content.value.tasks)
@@ -124,6 +133,17 @@ const changePage = (page) => {
         
         <div class="prose prose-lg max-w-none text-[#53627f] leading-relaxed font-medium space-y-6 text-[16px] md:text-[17px]">
           <p v-for="(paragraph, index) in tm('incubationPage.descriptionParagraphs')" :key="index">{{ paragraph }}</p>
+        </div>
+
+        <div v-if="gallery.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+          <img
+            v-for="image in gallery"
+            :key="image"
+            :src="storageImageUrl(image)"
+            alt=""
+            class="w-full h-52 object-cover rounded-2xl border border-gray-100 bg-white"
+            @error="handleImageError"
+          />
         </div>
       </div>
 
