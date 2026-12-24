@@ -26,12 +26,14 @@ npm run preview
 
 ## Supabase sozlash
 
-1. `.env` faylini to'ldiring:
+1. `.env` faylini to'ldiring (bu fayl gitga kirmaydi):
 
 ```bash
 VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
 VITE_SUPABASE_ANON_KEY=YOUR_ANON_KEY
 ```
+
+Vite bu qiymatlarni build vaqtida JS ichiga yozadi. Vercel uchun xuddi shu ikki nomni Project Settings → Environment Variables ga qo‘shing: Production, Preview va Development. Keyin loyihani qayta deploy qiling.
 
 2. Supabase SQL Editor'da `supabase/schema.sql` faylini ishga tushiring.
 
