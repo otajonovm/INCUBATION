@@ -21,7 +21,7 @@
     "partners": "Hamkorlar",
     "contact": "Aloqa",
     "brand": "TATU",
-    "brandSubtitle": "Ilmiy-tadqiqotlar va innovatsiyalar boʻlimi",
+    "brandSubtitle": "Sunʼiy intellekt va innovatsion ekotizim",
     "cta": "Hamkorlik",
     "ariaLabel": "Asosiy navigatsiya",
     "toggleMenu": "Menyuni ochish yoki yopish",
@@ -47,29 +47,29 @@
   "homePage": {
     "hero": {
       "badge": "Muhammad al-Xorazmiy nomidagi TATU",
-      "title": "Ilmiy-tadqiqotlar, innovatsiyalar va ilmiy-pedagogik kadrlar tayyorlash boʻlimi",
-      "description": "Laboratoriyalar, professorlar, loyihalar va hamkorlik imkoniyatlarini bir joyda toping. Ilm-fan natijalarini amaliyotga birga olib chiqamiz.",
+      "title": "Sunʼiy intellekt va innovatsion ekotizimni rivojlantirish boʻlimi",
+      "description": "Ilmiy va startap loyihalar, inkubatsiya markazi, patentlar va tijoratlashtirish boʻyicha maʼlumotlarni bir joyda toping.",
       "primaryCta": "Boʻlim haqida",
       "secondaryCta": "Hamkorlik soʻrovi"
     },
     "stats": {
       "title": "Boʻlim raqamlarda",
       "description": [
-        "Boʻlim universitetdagi fundamental, amaliy va innovatsion tadqiqotlarni muvofiqlashtiradi, laboratoriyalar va yosh olimlarni qoʻllab-quvvatlaydi.",
-        "Ilmiy natijalarni sanoat hamkorlari bilan joriy etish, startaplarni inkubatsiya qilish va ishlanmalarni tijoratlashtirish asosiy vazifalarimizdandir."
+        "Soʻnggi 3 yilda 3 ta fundamental, 10 ta amaliy, 12 ta innovatsion va 2 ta qoʻshma xalqaro ilmiy loyiha ustida tadqiqot olib borilgan.",
+        "Shu davrda 5,0 mlrd soʻmdan ortiq 42 ta xoʻjalik shartnomasi tuzilgan. 2024-yilda universitet tadqiqotchilari 3 ta patent olgan."
       ],
       "cta": "Batafsil",
       "cardLabels": {
-        "startups": "Startap loyihalar",
-        "itProjects": "Ilmiy loyihalar",
-        "investments": "Jalb qilingan mablagʻ ($)",
-        "students": "Ishtirokchi talabalar"
+        "startups": "Xoʻjalik shartnomalari",
+        "itProjects": "Ilmiy loyihalar (3 yil)",
+        "investments": "Loyiha mablagʻi, soʻm",
+        "students": "2024-yil patentlari"
       }
     },
     "areas": {
       "badge": "Faoliyat",
       "title": "Faoliyat yoʻnalishlari",
-      "description": "Tadqiqotlarni rejalashtirishdan tortib natijalarni tijoratlashtirishgacha boʻlgan butun jarayonni qamrab olamiz.",
+      "description": "Tanlovlarga loyiha taqdim etish, loyihalarni yuritish, yoshlar innovatsiyasi, tijoratlashtirish va ilmiy-amaliy anjumanlar.",
       "viewAll": "Barcha yoʻnalishlar"
     },
     "highlights": {
@@ -93,11 +93,11 @@
     "tasks": {
       "title": "Asosiy vazifalar",
       "points": [
-        "Universitetning professor o‘qituvchilar, tadqiqotchilar, magistrantlar va iqtidorli talabalarning STARTAP loyihalarini qo‘llab-quvvatlash;",
-        "STARTAP tanlovlar va musobaqalar tashkil etish asosida iqtidorli yosh dasturchilarni saralab olish;",
-        "“Bir million dasturchi” loyihasi doirasida malaka oshirgan professor o‘qituvchilar yordamida Toshkent axborot texnologiyalari universiteti talabalarini loyihaga keng jalb etish orqali tajriba va ishtirokchilar sonini oshirish;",
-        "Inkubatsiya markazi tomonidan universitet va tashkilotlar uchun dasturiy mahsulotlar yaratish hamda amaliyotga joriy qilish;",
-        "Toshkent axborot texnologiyalari universitetining professor o‘qituvchilari va iqtidorli talabalarini keng jalb etish maqsadida Toshkent IT-park rezidentlari bilan hamkorlikda master-klass, trening, uchrashuvlar va onlayn vebinarlar tashkil etish."
+        "Innovatsion rivojlanish agentligi va vazirliklar tanlovlariga ilmiy hamda startap loyihalarni taqdim etishni tashkil etish;",
+        "Davlat dasturlari loyihalari hujjatlari, smetalari, mablagʻlar taqsimoti va hisobotlar monitoringini yuritish;",
+        "Iqtidorli yoshlar oʻrtasida startap va innovatsion loyihalar tanlovini tashkil etish hamda talabalarning kichik innovatsion loyihalarini qoʻllab-quvvatlash;",
+        "Universitet ilmiy ishlari va tadqiqot natijalarini tijoratlashtirish;",
+        "Respublika miqyosidagi ilmiy-amaliy anjumanlarni tashkil etish."
       ]
     },
     "cta": {
@@ -108,13 +108,13 @@
       "secondary": "Hamkorlarimiz"
     },
     "footer": {
-      "description": "Muhammad al-Xorazmiy nomidagi Toshkent axborot texnologiyalari universitetining ilmiy-tadqiqotlar, innovatsiyalar va ilmiy-pedagogik kadrlar tayyorlash boʻlimi.",
+      "description": "Muhammad al-Xorazmiy nomidagi Toshkent axborot texnologiyalari universitetining Sunʼiy intellekt va innovatsion ekotizimni rivojlantirish boʻlimi.",
       "cta": "Hamkorlik soʻrovi",
       "quickLinksTitle": "Boʻlim",
       "directionsTitle": "Yoʻnalishlar",
       "contactTitle": "Biz bilan aloqa",
       "socialTitle": "Bizni kuzatib boring",
-      "copyright": "© {year} TATU Ilmiy-tadqiqotlar va innovatsiyalar boʻlimi"
+      "copyright": "© {year} TATU Sunʼiy intellekt va innovatsion ekotizimni rivojlantirish boʻlimi"
     }
   },
   "projectStatus": {
@@ -133,7 +133,14 @@
     "mission": "Missiya",
     "vision": "Maqsad",
     "leadership": "Rahbariyat",
-    "reception": "Qabul"
+    "reception": "Qabul",
+    "patentsTitle": "2024-yil patentlari",
+    "patentsIntro": "Universitet olimlari, tadqiqotchilari va talabalari ixtiro yoki foydali modelga patent olishi mumkin. 2024-yilda 3 ta patent olingan.",
+    "registeredOn": "Roʻyxatdan oʻtgan sana",
+    "incubationTitle": "TUIT Incubation Center",
+    "councilTitle": "Ilmiy-texnik kengash",
+    "monitoringTitle": "Ilmiy faoliyat monitoringi",
+    "resourcesTitle": "Foydali havolalar"
   },
   "structurePage": {
     "title": "Struktura",
@@ -173,6 +180,7 @@
     "subtitle": "TUIT Incubation Center faoliyati",
     "descriptionTitle": "Muhammad al-Xorazmiy nomidagi Toshkent axborot texnologiyalari universiteti \"TUIT INCUBATION CENTER\" faoliyati",
     "descriptionParagraphs": [
+      "Boʻlim qoshidagi TUIT Incubation Center talabalar uchun 7/24 rejimida ochiq va startap loyihalarni amalga oshirishga yordam beradi.",
       "TUIT INCUBATION CENTER ilg'or startap g'oyalar va innovatsion ishlarni monitoring qilish, tanlash hamda inkubatsiya qilish, dasturiy mahsulot yaratish va amaliyotga tadbiq etish kabi vazifalarni bajaradi.",
       "Markazda kovorking, dizayn, robototexnika va dasturchilar uchun maxsus bo'limlar mavjud bo'lib, talabalar o'z ilmiy g'oyalarini amalga oshiradilar.",
       "Korxona va tashkilotlar bilan memorandumlar imzolash, talaba loyihalarini mahalliy va xorijiy investorlarga taqdim etish bo'yicha ishlar olib boriladi.",

@@ -3,16 +3,13 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { supabase } from '../supabase'
 import { storageImageUrl } from '../utils/media'
+import AdminDepartmentPanel from '../components/admin/AdminDepartmentPanel.vue'
+import { isLegacyStats, officialStats } from '../data/departmentFallback'
 
 const router = useRouter()
 const CONTENT_TABLE = 'site_content'
 
-const defaultStats = {
-  startups: '8+',
-  itProjects: '25+',
-  investments: '2.5M+',
-  students: '150+',
-}
+const defaultStats = { ...officialStats }
 
 const defaultNewsItems = [
   { title: 'Inkubatsiya markazi tadbiri', image: storageImageUrl('news/incubation-event.jpg') },
@@ -73,7 +70,8 @@ const upsertContentByKey = async (key, value) => {
 }
 
 onMounted(async () => {
-  stats.value = await getContentByKey('site_stats', defaultStats)
+  const loadedStats = await getContentByKey('site_stats', defaultStats)
+  stats.value = isLegacyStats(loadedStats) ? { ...defaultStats } : loadedStats
   newsItems.value = await getContentByKey('site_news', defaultNewsItems)
   teamItems.value = await getContentByKey('site_team', defaultTeamItems)
   aboutData.value = await getContentByKey('site_about', JSON.parse(JSON.stringify(defaultAboutData)))
@@ -491,7 +489,7 @@ const logout = async () => {
 
 <template>
   <div class="min-h-screen bg-[#ececef] p-4 md:p-8 font-sans text-[#1a2744]">
-    <div class="max-w-4xl mx-auto">
+    <div class="max-w-6xl mx-auto">
       <div class="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
         <h1 class="text-3xl font-bold">Boshqaruv Paneli</h1>
         <div class="flex gap-3">
@@ -500,27 +498,29 @@ const logout = async () => {
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-6 md:p-8 shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+      <AdminDepartmentPanel />
+
+      <div class="bg-white rounded-2xl p-6 md:p-8 shadow-[0_20px_40px_rgba(0,0,0,0.04)] mt-8">
         <h2 class="text-xl font-bold mb-6 border-b pb-4">Statistika Raqamlarini O'zgartirish</h2>
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="space-y-2">
-            <label class="block text-sm font-semibold text-[#53627f]">Startap loyihalar</label>
+            <label class="block text-sm font-semibold text-[#53627f]">Xoʻjalik shartnomalari</label>
             <input v-model="stats.startups" type="text" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-[#5e73ff] focus:ring-2 focus:ring-[#5e73ff]/20 font-bold text-lg" />
           </div>
           
           <div class="space-y-2">
-            <label class="block text-sm font-semibold text-[#53627f]">IT Loyihalar</label>
+            <label class="block text-sm font-semibold text-[#53627f]">Ilmiy loyihalar (soʻnggi 3 yil)</label>
             <input v-model="stats.itProjects" type="text" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-[#5e73ff] focus:ring-2 focus:ring-[#5e73ff]/20 font-bold text-lg" />
           </div>
           
           <div class="space-y-2">
-            <label class="block text-sm font-semibold text-[#53627f]">Jalb qilingan investitsiya ($)</label>
+            <label class="block text-sm font-semibold text-[#53627f]">Loyiha mablagʻi, soʻm</label>
             <input v-model="stats.investments" type="text" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-[#5e73ff] focus:ring-2 focus:ring-[#5e73ff]/20 font-bold text-lg" />
           </div>
           
           <div class="space-y-2">
-            <label class="block text-sm font-semibold text-[#53627f]">O'qitilgan talabalar</label>
+            <label class="block text-sm font-semibold text-[#53627f]">2024-yil patentlari</label>
             <input v-model="stats.students" type="text" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-[#5e73ff] focus:ring-2 focus:ring-[#5e73ff]/20 font-bold text-lg" />
           </div>
         </div>

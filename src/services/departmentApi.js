@@ -1,4 +1,10 @@
 import { supabase } from '../supabase'
+import {
+  isLegacyAreas,
+  isLegacyDepartmentInfo,
+  isLegacyServices,
+  isLegacyStaff,
+} from '../data/departmentFallback'
 
 const SUBMISSIONS_BUCKET = 'submissions'
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -35,17 +41,39 @@ const normalizeLab = (row) => {
 // Department pages
 // ---------------------------------------------------------------------------
 
-export const fetchDepartmentInfo = () =>
+export const fetchDepartmentInfoRaw = () =>
   unwrap(supabase.from('department_info').select('*').eq('id', 1).maybeSingle())
 
-export const fetchStaff = () =>
+export const fetchStaffRaw = () =>
   unwrap(supabase.from('staff').select('*').order('sort_order'))
 
-export const fetchActivityAreas = () =>
+export const fetchActivityAreasRaw = () =>
   unwrap(supabase.from('activity_areas').select('*').order('sort_order'))
 
-export const fetchServices = () =>
+export const fetchServicesRaw = () =>
   unwrap(supabase.from('services').select('*').order('sort_order'))
+
+// Public pages ignore the earlier demo rows so official department content
+// is shown until an administrator saves the updated records.
+export const fetchDepartmentInfo = async () => {
+  const row = await fetchDepartmentInfoRaw()
+  return isLegacyDepartmentInfo(row) ? null : row
+}
+
+export const fetchStaff = async () => {
+  const rows = await fetchStaffRaw()
+  return isLegacyStaff(rows) ? [] : rows
+}
+
+export const fetchActivityAreas = async () => {
+  const rows = await fetchActivityAreasRaw()
+  return isLegacyAreas(rows) ? [] : rows
+}
+
+export const fetchServices = async () => {
+  const rows = await fetchServicesRaw()
+  return isLegacyServices(rows) ? [] : rows
+}
 
 // ---------------------------------------------------------------------------
 // Catalog

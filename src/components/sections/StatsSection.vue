@@ -4,6 +4,7 @@ import { useIntersectionObserver, useTransition, TransitionPresets } from '@vueu
 import { supabase } from '../../supabase'
 import { useI18n } from 'vue-i18n'
 import { useLocalizedContent } from '../../composables/useLocalizedContent'
+import { isLegacyStats, officialStats } from '../../data/departmentFallback'
 
 defineProps({
   stats: {
@@ -13,12 +14,7 @@ defineProps({
 })
 
 // Dinamik statistika ma'lumotlarini ushlab turuvchi reaktiv obyekt
-const currentStats = ref({
-  startups: '8+',
-  itProjects: '24',
-  investments: '2.5M+',
-  students: '150+'
-})
+const currentStats = ref({ ...officialStats })
 
 const statSectionRef = ref(null)
 const isVisible = ref(false)
@@ -54,7 +50,10 @@ const numStudents = useTransition(tStudents, { duration: 2500, transition: Trans
 
 const formatStat = (animNum, originalStr) => {
   const { suffix, hasDecimal } = parseVal(originalStr)
-  if (hasDecimal) return animNum.value.toFixed(1) + suffix
+  if (hasDecimal) {
+    const decimals = String(originalStr).match(/\.(\d+)/)?.[1]?.length ?? 1
+    return animNum.value.toFixed(decimals) + suffix
+  }
   return Math.floor(animNum.value) + suffix
 }
 
@@ -67,13 +66,14 @@ const displayStats = computed(() => ({
 }))
 
 // Sahifa yuklanganda Supabase dan ma'lumotni yuklash
-onMounted(async () => {
-  currentStats.value = await getLocalizedValue(supabase, 'site_stats', currentStats.value)
-})
+const loadStats = async () => {
+  const loaded = await getLocalizedValue(supabase, 'site_stats', officialStats)
+  currentStats.value = isLegacyStats(loaded) ? { ...officialStats } : loaded
+}
 
-watch(locale, async () => {
-  currentStats.value = await getLocalizedValue(supabase, 'site_stats', currentStats.value)
-})
+onMounted(loadStats)
+
+watch(locale, loadStats)
 </script>
 
 <template>

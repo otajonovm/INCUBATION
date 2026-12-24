@@ -40,6 +40,8 @@ VITE_SUPABASE_ANON_KEY=YOUR_ANON_KEY
 	- `site_news`
 	- `site_team`
 
+4. Boʻlim nomi, rahbar, aloqa, yoʻnalishlar, xizmatlar, patentlar va havolalar admin paneldagi “Boʻlim maʼlumotlari” boʻlimidan boshqariladi. Mavjud bazada eski namuna yozuvlar boʻlsa, `supabase/migrations/004_official_department_content.sql` faylini SQL Editor'da ishga tushiring yoki admin panelda rasmiy maʼlumotlarni saqlang.
+
 Eslatma: Admin login holati hozircha `localStorage` orqali tekshiriladi (`admin_auth`).
 
 ## Muhim fayllar
